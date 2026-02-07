@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ranya — Built With Thought</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+margin:0;
+background:#0b0c12;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+color:#f3f3f5;
+}
+
+/* soft moving glow */
+body:before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 20% 30%, rgba(255,80,130,.18), transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(255,80,130,.14), transparent 45%);
+filter:blur(50px);
+animation:bgmove 18s linear infinite alternate;
+z-index:0;
+}
+
+@keyframes bgmove{
+to{transform:translateY(-40px)}
+}
+
+.wrap{
+max-width:680px;
+margin:auto;
+padding:60px 18px 120px;
+position:relative;
+z-index:2;
+}
+
+.card{
+background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+border-radius:26px;
+padding:34px 26px;
+border:1px solid rgba(255,255,255,.12);
+box-shadow:0 40px 120px rgba(0,0,0,.65);
+}
+
+h1{
+margin:0;
+font-size:30px;
+}
+
+.sub{
+opacity:.6;
+font-size:14px;
+margin-top:6px;
+}
+
+.line{
+height:1px;
+margin:24px 0 28px;
+background:linear-gradient(90deg,transparent,#ff4d88,transparent);
+}
+
+.block{
+margin-bottom:26px;
+line-height:1.9;
+font-size:17px;
+opacity:0;
+transform:translateY(18px);
+transition:all .9s ease;
+}
+
+.block.show{
+opacity:1;
+transform:none;
+}
+
+.memory{
+background:rgba(255,77,136,.10);
+border:1px solid rgba(255,77,136,.3);
+border-radius:18px;
+padding:18px;
+}
+
+.memtitle{
+font-size:12px;
+letter-spacing:1px;
+opacity:.7;
+margin-bottom:8px;
+}
+
+.highlight{
+color:#ff6fa5;
+font-weight:600;
+}
+
+button{
+width:100%;
+padding:15px;
+border-radius:16px;
+border:none;
+background:#ff4d88;
+color:white;
+font-size:17px;
+font-weight:700;
+margin-top:10px;
+}
+
+.reveal{
+display:none;
+margin-top:16px;
+padding:18px;
+border-radius:16px;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.16);
+line-height:1.9;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:12px;
+}
+
+.tile{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.12);
+border-radius:14px;
+padding:14px;
+font-size:14px;
+}
+
+.sign{
+margin-top:16px;
+font-size:20px;
+color:#ff6fa5;
+font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+<div class="card">
+
+<h1>Ranya</h1>
+<div class="sub">Read this slowly.</div>
+
+<div class="line"></div>
+
+<div class="block">
+I didn’t want to send you just a message.<br>
+So I made this.<br>
+Properly.<br>
+With thought.
+</div>
+
+<div class="block memory">
+<div class="memtitle">OUR BENNE DOSA DATE</div>
+We sat there for 3–4 hours.<br>
+But it felt like minutes.<br><br>
+
+That’s when I first felt —<br>
+<span class="highlight">you are not normal to me.</span>
+</div>
+
+<div class="block">
+Time doesn’t move the same with you.<br>
+It runs faster — and feels better.
+</div>
+
+<div class="block memory">
+<div class="memtitle">WHAT I NOTICE ABOUT YOU</div>
+The way you care about people.<br>
+You don’t pretend it.<br>
+It’s natural.<br><br>
+
+When you say:<br>
+“talk to me — help me understand”<br>
+that stays with me.
+</div>
+
+<div class="block memory">
+<div class="memtitle">MARINE DRIVE</div>
+Just sitting there with you.<br>
+No big event.<br>
+No big plan.<br><br>
+
+Still — one of my favorite memories.
+</div>
+
+<div class="block memory">
+<div class="memtitle">TRADITIONAL DAY — KURTI</div>
+You looked honestly beautiful.<br>
+Not just pretty —<br>
+the kind you stop and look twice.
+</div>
+
+<div class="block">
+When you are around —<br>
+I feel calm.<br>
+Happy.<br>
+Alive in the moment.<br><br>
+
+That is rare.
+</div>
+
+<div class="block">
+Tap this.
+<button onclick="openHeart()">Open what I really mean</button>
+
+<div id="heart" class="reveal">
+I love you.<br>
+I admire you.<br><br>
+
+Not in a loud show way.<br>
+In a real way.<br>
+A steady way.<br><br>
+
+Being with you feels right.<br>
+Simple as that.
+</div>
+</div>
+
+<div class="block">
+This is the small world I connect with you:
+<div class="grid">
+<div class="tile">Benne dosa — hours felt like minutes</div>
+<div class="tile">Westside day</div>
+<div class="tile">Marine Drive sit</div>
+<div class="tile">Your caring nature</div>
+<div class="tile">Your kurti day look</div>
+<div class="tile">Your words — “talk to me”</div>
+</div>
+</div>
+
+<div class="block">
+I didn’t rush this.<br>
+Because you are not someone I treat casually.
+</div>
+
+<div class="block">
+Will you be my Valentine?
+<div class="sign">— Jainam</div>
+</div>
+
+</div>
+</div>
+
+<script>
+let blocks=document.querySelectorAll(".block");
+window.addEventListener("scroll",()=>{
+blocks.forEach(b=>{
+let r=b.getBoundingClientRect().top;
+if(r<window.innerHeight-60){b.classList.add("show")}
+});
+});
+setTimeout(()=>blocks[0].classList.add("show"),300);
+
+function openHeart(){
+document.getElementById("heart").style.display="block";
+}
+</script>
+
+</body>
+</html>
